@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<c3p0-config>
+    <!-- 默认配置 -->
+    <default-config>
+        <!-- 基本连接参数 -->
+        <property name="driverClass">com.mysql.cj.jdbc.Driver</property>
+        <property name="jdbcUrl">jdbc:mysql://localhost:3306/shopping_db?useUnicode=true&amp;characterEncoding=UTF-8&amp;serverTimezone=Asia/Shanghai&amp;useSSL=false</property>
+        <property name="user">root</property>
+        <property name="password">yjy654321</property> <!-- 请改为你的数据库密码 -->
+
+        <!-- 连接池参数 -->
+        <property name="initialPoolSize">5</property>
+        <property name="minPoolSize">5</property>
+        <property name="maxPoolSize">20</property>
+        <property name="acquireIncrement">5</property>
+
+        <!-- 超时设置 -->
+        <property name="checkoutTimeout">30000</property>
+        <property name="maxIdleTime">1800</property>
+
+        <!-- 语句缓存 -->
+        <property name="maxStatements">50</property>
+        <property name="maxStatementsPerConnection">10</property>
+
+        <!-- 测试连接 -->
+        <property name="testConnectionOnCheckout">false</property>
+        <property name="testConnectionOnCheckin">true</property>
+        <property name="idleConnectionTestPeriod">1800</property>
+        <property name="preferredTestQuery">SELECT 1</property>
+    </default-config>
+</c3p0-config>

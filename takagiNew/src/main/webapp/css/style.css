@@ -1,0 +1,517 @@
+/*
+ * 高木同学购物网 - 主题样式
+ * version: 1.0.0
+ * author: Takagi Shopping Network
+ */
+
+/* ============================================
+   1. CSS变量定义 (颜色主题)
+============================================ */
+:root {
+    /* 主色调 */
+    --takagi-pink: #ff6b8b;
+    --takagi-blue: #4a9eff;
+    --takagi-yellow: #ffd166;
+    --takagi-purple: #9d4edd;
+
+    /* 浅色背景 */
+    --takagi-light-blue: rgba(74, 158, 255, 0.15);
+    --takagi-light-yellow: rgba(255, 209, 102, 0.15);
+    --takagi-light-pink: rgba(255, 107, 139, 0.15);
+    --takagi-light-purple: rgba(157, 78, 221, 0.15);
+
+    /* 背景与文本 */
+    --takagi-bg: #f9f7fd;
+    --takagi-bg-card: #ffffff;
+    --takagi-text: #333333;
+    --takagi-text-light: #666666;
+
+    /* 商品分类颜色 */
+    --color-electronics: #ff6b8b;
+    --color-clothing: #4a9eff;
+    --color-food: #ffd166;
+    --color-home: #9d4edd;
+    --color-sports: #06d6a0;
+    --color-digital: #118ab2;
+
+    /* 边框与阴影 */
+    --takagi-border: #eaeaea;
+    --takagi-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    --takagi-shadow-hover: 0 12px 30px rgba(0, 0, 0, 0.12);
+
+    /* 尺寸与间距 */
+    --container-width: 1200px;
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+}
+
+/* ============================================
+   2. 基础样式重置
+============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    color: var(--takagi-text);
+    background-color: var(--takagi-bg);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ============================================
+   3. 卡片组件
+============================================ */
+.card {
+    background-color: var(--takagi-bg-card);
+    border-radius: var(--border-radius);
+    box-shadow: var(--takagi-shadow);
+    border: 1px solid var(--takagi-border);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: var(--takagi-shadow-hover);
+    transform: translateY(-3px);
+}
+
+/* ============================================
+   4. 按钮样式
+============================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 25px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--takagi-pink) 0%, var(--takagi-blue) 100%);
+    color: white;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 107, 139, 0.3);
+}
+
+/* ============================================
+   5. 首页特有样式
+============================================ */
+
+/* 欢迎横幅 */
+.welcome-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, var(--takagi-pink) 0%, var(--takagi-blue) 100%);
+    color: white;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+    animation: shimmer 3s infinite;
+}
+
+.banner-content h1 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.banner-content p {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    margin: 15px 0 20px;
+    max-width: 600px;
+}
+
+.banner-image {
+    width: 300px;
+    height: auto;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* 用户欢迎区域 */
+.user-welcome {
+    text-align: center;
+    padding: 20px;
+    background: linear-gradient(135deg, var(--takagi-yellow) 0%, var(--takagi-purple) 100%);
+    border-radius: 15px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+.user-welcome h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+}
+
+/* 快速导航链接 */
+.quick-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-link-item:hover {
+    transform: translateX(5px);
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================
+   6. 商品分类网格
+============================================ */
+.grid-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 15px;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.category-card:hover {
+    border-color: currentColor;
+    transform: translateY(-5px);
+}
+
+.category-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.category-card p {
+    color: var(--takagi-text-light);
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   7. 主布局
+============================================ */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 30px;
+}
+
+@media (max-width: 992px) {
+    .main-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================
+   8. 商品网格
+============================================ */
+.grid-products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--takagi-border);
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.product-name {
+    padding: 15px 15px 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--takagi-text);
+}
+
+.product-price {
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.price-current {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--takagi-pink);
+}
+
+.price-original {
+    font-size: 0.9rem;
+    color: var(--takagi-text-light);
+    text-decoration: line-through;
+}
+
+.product-actions {
+    padding: 0 15px 15px;
+    display: flex;
+    gap: 10px;
+}
+
+/* 徽章样式 */
+.badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    z-index: 1;
+}
+
+/* ============================================
+   9. 侧边栏样式
+============================================ */
+aside > .card {
+    margin-bottom: 25px;
+}
+
+aside h3 {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+/* ============================================
+   10. 高木主题背景
+============================================ */
+.takagi-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image:
+            radial-gradient(var(--takagi-pink) 1px, transparent 1px),
+            radial-gradient(var(--takagi-blue) 1px, transparent 1px);
+    background-size: 20px 20px, 40px 40px;
+    background-position: 0 0, 20px 20px;
+}
+
+/* ============================================
+   11. 响应式设计
+============================================ */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .welcome-banner {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .banner-image {
+        width: 200px;
+        margin-top: 20px;
+    }
+
+    .banner-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .grid-categories {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
+    }
+
+    .grid-products {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .main-layout {
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .grid-categories,
+    .grid-products {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-banner {
+        padding: 20px 15px;
+    }
+
+    .banner-content h1 {
+        font-size: 1.5rem;
+    }
+
+    .banner-content p {
+        font-size: 1rem;
+    }
+
+    .product-actions {
+        flex-direction: column;
+    }
+
+    .product-actions .btn {
+        width: 100%;
+    }
+}
+
+/* ============================================
+   12. 实用类
+============================================ */
+.text-center {
+    text-align: center;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.mb-30 {
+    margin-bottom: 30px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mt-30 {
+    margin-top: 30px;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.gap-10 {
+    gap: 10px;
+}
+
+.gap-15 {
+    gap: 15px;
+}
+
+/* ============================================
+   13. 动画效果
+============================================ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+.delay-1 {
+    animation-delay: 0.1s;
+}
+
+.delay-2 {
+    animation-delay: 0.2s;
+}
+
+.delay-3 {
+    animation-delay: 0.3s;
+}
